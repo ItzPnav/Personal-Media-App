@@ -1,248 +1,285 @@
+# 📂 OmniView Explorer
+### Modern Desktop File Manager & Media Workspace
 
+<div align="center">
 
-# 📘 README / PRODUCT DOCUMENT
+![Platform](https://img.shields.io/badge/Platform-Electron-blue?style=for-the-badge)
+![UI](https://img.shields.io/badge/UI-React%20%2B%20TypeScript-purple?style=for-the-badge)
+![Style](https://img.shields.io/badge/Style-Glassmorphism-green?style=for-the-badge)
+![Media](https://img.shields.io/badge/Media-Video%20%7C%20PDF%20%7C%20Images-orange?style=for-the-badge)
+![Build](https://img.shields.io/badge/Build-Vite-yellow?style=for-the-badge)
 
-## Project Name
-
-**Personal File Manager & Media Workspace**
-
-## Overview
-
-This application is a **desktop-first personal file manager and media workspace** designed to combine traditional file exploration with modern media consumption and editing features. It supports advanced interaction patterns, rich media viewing, and productivity-focused workflows while maintaining a clean, consistent UX.
-
-This is **not a clone of an OS file explorer**.
-It is a **media-first productivity app** built for power users.
+</div>
 
 ---
 
-## Core Goals
+## 📌 Overview
 
-* Fast, intuitive file navigation
-* Rich media viewing (Video, GIF, Image, PDF)
-* Modern interaction patterns (Reels, glass UI, hover previews)
-* Safe file operations (Trash, confirmation flows)
-* Extensible architecture for future growth
+**OmniView Explorer** is a desktop-first personal file manager and media workspace that combines traditional file exploration with modern media consumption and productivity tools.
 
----
+> ⚠️ This is **NOT a clone of a system file explorer**  
+> ✅ It is a **media-first productivity app** for power users.
 
-## Supported File Types
-
-* 📄 PDF
-* 🎥 Video (mp4, mkv, webm)
-* 🖼 Images (jpg, png, jpeg)
-* 🎞 GIF (static preview, animated on open)
+### Built With
+- Electron + React + TypeScript
+- Glassmorphism UI
+- Advanced PDF Annotation
+- Instagram-style Reels
+- Smart File Operations
 
 ---
 
-## Application Sections
+## 📚 Documentation Quick Links
 
-### 🏠 Home
-
-* Suggested folders and files
-* Suggestions based on:
-
-  * Recently opened
-  * Frequently accessed
-  * Starred items
-
-### 📂 All Files
-
-* Full folder-based file explorer
-* Primary working area
-* All file operations supported
-
-### 🎞 Reels
-
-* Aggregated video feed from all folders
-* Vertical, scrollable, auto-playing videos
-* Loop enabled
-* Optimized for performance
-* Interaction rules:
-
-  * Single click → play / pause
-  * Double click → add/remove starred
-
-### 🕘 Recent
-
-* Recently opened files
-* Persistent across restarts
-
-### ⭐ Starred
-
-* Favorite files and folders
-* Persistent state
-
-### 🗑 Trash
-
-* Soft-deleted files
-* Restore or Delete Forever
-* Trash-specific right-click menu
+- **COMPLETE_FEATURE_&_BEHAVIOR_SPECIFICATION.md** – Full feature spec  
+- **LEFT_PANEL.md** – Sidebar navigation  
+- **RIGHT_CLICK_MENU.md** – Context menu structure  
+- **REELS_FEATURE.md** – Video feed logic  
+- **PDF_VIEW_FIX.md** – PDF viewer & annotations  
+- **FUNCTIONALITIES.md** – File operations  
+- **COMPLEX_PROMPT_STRUCTURE.md** – Contribution rules  
 
 ---
 
-## File Interaction Rules
-
-| Action               | Behavior     |
-| -------------------- | ------------ |
-| Single click         | Select       |
-| Double click         | Open         |
-| Click empty space    | Unselect     |
-| Multi-select         | Supported    |
-| Outside viewer click | Close viewer |
-
-Consistent across **all sections**.
-
----
-
-## Context Menu (Right Click)
-
-### Design
-
-* Glassmorphism UI
-* Frosted blur
-* Smooth hover animations
-* Context-aware items
-
-### Menu Structure
+## 🧠 Architecture
 
 ```
-FOLDER / FILE
-NAME (CAPS)
-PATH
 
-├── Open
-├── Download
-├── Rename
-├── Make A Copy
-├── File Information
-│   ├── Details
-│   ├── Lock
-│   └── Show File Location
-├── Organize
-│   ├── Add Shortcut
-│   ├── Add To Starred
-│   └── Move
-└── Move To Trash
+    User Interaction
+            |
+    Electron App Shell
+            |
+┌──────────────────────────────┐
+│        Main Process          │
+│        (Node.js APIs)        │
+├──────────────────────────────┤
+│ • File System                │
+│ • Trash Handling             │
+│ • Native Dialogs             │
+└───────────────┬──────────────┘
+                │ IPC
+┌───────────────▼──────────────┐
+│      Renderer (React)        │
+├──────────────────────────────┤
+│ UI Layers:                   │
+│ • Sidebar                    │
+│ • Explorer                   │
+│ • Reels                      │
+│ • Viewers                    │
+│                              │
+│ Specialized Viewers:         │
+│ • Video                      │
+│ • PDF                        │
+│ • Image                      │
+│ • GIF                        │
+│                              │
+│ Shared Systems:              │
+│ • Selection                  │
+│ • Context Menu               │
+│ • Starred                    │
+│ • Recent                     │
+│ • Trash                      │
+└──────────────────────────────┘
+
+```
+
+### Design Principles
+- Main process handles filesystem logic
+- Renderer handles UI & state
+- Viewers are isolated modules
+- Context menus are data-driven
+- Reels references files (no duplication)
+
+---
+
+## 🚀 Features
+
+### ✨ Smart Navigation
+
+- 🏠 **Home** – Suggested files
+- 📂 **All Files** – Folder explorer
+- 🎞 **Reels** – Video feed
+- 🕰 **Recent** – Recently opened
+- ⭐ **Starred** – Favorites
+- 🗑 **Trash** – Soft delete & restore
+
+---
+
+### 📂 Supported File Types
+
+| Type | Extensions | Features |
+|----|----|----|
+| 📄 PDF | `.pdf` | Zoom, annotate, bookmarks |
+| 🎥 Video | `.mp4 .mkv .webm` | Speed, scrub, hover preview |
+| 🖼 Image | `.jpg .png .jpeg` | Zoom, pan |
+| 🎞 GIF | `.gif` | Static preview → animated open |
+
+---
+
+### 🎨 Glassmorphism UI
+- Frosted blur context menus
+- Smooth hover animations
+- Context-aware actions
+- Nested menus
+
+---
+
+### ✅ Advanced PDF Annotation
+- Pen / Marker / Pencil
+- Laser pointer (temporary)
+- Insert blank pages
+- Bookmarks
+- Export to PDF / PPT
+
+---
+
+### 🎬 Reels Section
+- Auto-play focused video
+- Vertical scroll
+- Loop playback
+- Lazy loading
+- Single click → play/pause
+- Double click → star
+
+---
+
+### 📦 File Operations
+
+```
+
+Open
+Download
+Rename
+Make a Copy
+File Information
+├─ Details
+├─ Lock
+└─ Show File Location
+Organize
+├─ Add Shortcut
+├─ Add to Starred
+└─ Move
+Move to Trash
+
+````
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer | Tech |
+|-----|-----|
+| Desktop | Electron |
+| Frontend | React + TypeScript |
+| Build | Vite |
+| Styling | CSS Modules + Glassmorphism |
+| FS | Node.js fs |
+| PDF | pdf.js |
+| State | React Context |
+
+---
+
+## 📦 Installation
+
+### Prerequisites
+- Node.js 18+
+- npm / yarn
+
+### Development
+```bash
+git clone <repo-url>
+cd omniview-explorer
+npm install
+npm run dev
+````
+
+### Production
+
+```bash
+npm run build
+npm run package
 ```
 
 ---
 
-## Media Viewing Features
+## 🎯 Core Goals
 
-### Video
-
-* hh:mm:ss time display
-* Playback speed
-* Scrubbing
-* Hover frame preview (canvas-based)
-* Works in Viewer & Reels
-
-### Images
-
-* Zoom, pan, fullscreen
-
-### GIF
-
-* Static thumbnail in explorer
-* Animated only when opened
+* Fast navigation
+* Rich media viewing
+* Modern interactions
+* Safe file handling
+* Extensible architecture
 
 ---
 
-## PDF Viewer & Annotation
+## 📋 File Interaction Rules
 
-### Viewing
-
-* Scrollable pages
-* Zoom
-* Page navigation
-
-### Annotation Tools
-
-* Pen
-* Marker
-* Pencil
-* Laser pointer (temporary)
-
-### Editing
-
-* Insert pages
-* Bookmark pages
-* Select & merge pages
-* Export as PDF or PPT
-
-### Save Behavior
-
-* Prompt user:
-
-  * Replace existing file
-  * Save as new file
-* Explicit confirmation required
+| Action               | Result    |
+| -------------------- | --------- |
+| Single click         | Select    |
+| Double click         | Open      |
+| Empty space click    | Unselect  |
+| Multi-select         | Supported |
+| Outside viewer click | Close     |
 
 ---
 
-## Performance Principles
+## ⚡ Performance Principles
 
 * Lazy loading
 * Frame caching
-* No file duplication
+* Zero file duplication
 * Modular viewers
-* Context-isolated logic (Trash, Reels)
+* Context-isolated logic
 
 ---
 
-## Status
+## 🛠 Development Status
 
-🚀 **Active development — feature complete core**
+🚀 **Active development – core complete**
+
+### Completed
+
+* Sidebar navigation
+* Glass UI
+* Reels
+* PDF annotations
+* File ops
+* Starred & Recent
+* Trash restore
+
+### Planned
+
+* Search
+* Keyboard shortcuts
+* Plugin system
+* Cloud sync
+
+---
+
+## 🤝 Contributing
+
+Follow **COMPLEX_PROMPT_STRUCTURE.md**
+
+Contribution Types:
+
+* EXTENSION
+* FIX
+* FEATURE
+* INTERACTION
+* DATA
 
 ---
 
-# 🏗 ARCHITECTURE DIAGRAM
+## 📜 License
 
-```
-┌───────────────────────────┐
-│        Electron App       │
-│                           │
-│  ┌─────────────────────┐  │
-│  │     Main Process    │  │
-│  │  (Node.js APIs)     │  │
-│  │                     │  │
-│  │  - File system      │  │
-│  │  - Trash handling   │  │
-│  │  - Native dialogs   │  │
-│  └─────────▲───────────┘  │
-│            │ IPC          │
-│  ┌─────────┴───────────┐  │
-│  │   Renderer (React)  │  │
-│  │                     │  │
-│  │  UI Layers:         │  │
-│  │  ├── Sidebar        │  │
-│  │  ├── Explorer       │  │
-│  │  ├── Reels          │  │
-│  │  ├── Viewers        │  │
-│  │                     │  │
-│  │  Viewers:           │  │
-│  │  ├── Video Viewer   │  │
-│  │  ├── PDF Viewer     │  │
-│  │  ├── Image Viewer   │  │
-│  │  └── GIF Viewer     │  │
-│  │                     │  │
-│  │  Shared Systems:    │  │
-│  │  ├── Selection      │  │
-│  │  ├── Context Menu   │  │
-│  │  ├── Starred        │  │
-│  │  ├── Recent         │  │
-│  │  └── Trash          │  │
-│  └─────────────────────┘  │
-└───────────────────────────┘
-```
-
-### Key Design Rules
-
-* **Main process** handles filesystem
-* **Renderer** handles UI & state
-* Viewers are **isolated modules**
-* Context menus are **data-driven**
-* Reels is an **aggregation layer**, not duplication
+MIT License - use freely with attribution.
 
 ---
+
+## ❤️ Made with passion
+
+**A modern file manager done right.**
+Built for power users.
+
 
