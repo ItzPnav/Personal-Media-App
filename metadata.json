@@ -1,0 +1,8 @@
+{
+  "name": "OmniView Explorer",
+  "description": "A high-performance personal file explorer and media viewer with dedicated interfaces for PDFs, videos, images, and GIFs.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

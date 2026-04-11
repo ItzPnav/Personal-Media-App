@@ -98,6 +98,9 @@
 
 - 🏠 **Home** – Suggested files
 - 📂 **All Files** – Folder explorer
+
+> **Note:** Uploaded files are physically copied to `C:\pnav\extra\my media storage (FRAGILE)` by default. This ensures content persists across restarts; the virtual file entry is saved in localStorage but the actual data lives on disk.
+
 - 🎞 **Reels** – Video feed
 - 🕰 **Recent** – Recently opened
 - ⭐ **Starred** – Favorites
